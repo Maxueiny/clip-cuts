@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipMaker — Crie Clipes Inteligentes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-100 font-sans antialiased">
+    <!-- Navbar -->
+    <header class="fixed inset-x-0 top-0 z-50 glassmorphism shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-6">
+                <a href="#" class="flex items-center gap-3">
+                    <i data-lucide="film" class="w-8 h-8 text-indigo-200"></i>
+                    <span class="text-2xl font-bold tracking-tight">ClipMaker</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-200">
+                    <a href="#features" class="hover:text-white transition">Recursos</a>
+                    <a href="#demo" class="hover:text-white transition">Demo</a>
+                    <a href="#about" class="hover:text-white transition">Sobre</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <button class="hidden md:inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-500/20 text-indigo-100 hover:bg-indigo-500/30 transition duration-300 focus-ring">
+                        <i data-lucide="play" class="w-4 h-4"></i>
+                        Demo rápida
+                    </button>
+                    <button class="md:hidden p-2 rounded-xl bg-white/10 text-slate-100 hover:bg-white/15 transition focus-ring" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="relative">
+        <section class="relative overflow-hidden pt-32 pb-32 px-4 sm:px-6 lg:px-8">
+            <div class="absolute inset-0 opacity-30" aria-hidden="true">
+                <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-indigo-500/30 blur-3xl"></div>
+                <div class="absolute bottom-0 right-10 w-96 h-96 rounded-full bg-blue-700/20 blur-3xl"></div>
+            </div>
+
+            <div class="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight">Crie clipes incríveis<br class="hidden sm:block" /><span class="text-indigo-200">com IA e transcrição em segundos</span></h1>
+                    <p class="mt-6 text-lg text-slate-200 max-w-2xl leading-relaxed">Transforme suas gravações em clipes prontos para compartilhar usando automações inteligentes, edição baseada em texto e micro-interações que deixam tudo mais suave.</p>
+                    <div class="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <a href="#demo" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-500 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-indigo-800/30 hover:shadow-xl hover:scale-[1.02] transition duration-300 focus-ring">Experimentar agora</a>
+                        <a href="#features" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 px-8 py-4 text-sm font-semibold text-slate-100 hover:bg-white/10 transition duration-300 focus-ring">Ver recursos</a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-white/5 border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.25)] overflow-hidden">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold tracking-wide text-slate-200 uppercase">Dashboard</span>
+                                <span class="text-xs font-medium text-slate-400">Ao vivo</span>
+                            </div>
+                            <div class="mt-6 grid grid-cols-3 gap-3">
+                                <div class="h-16 rounded-2xl bg-white/10 flex flex-col justify-center items-start p-4">
+                                    <span class="text-sm font-bold">72</span>
+                                    <span class="text-xs text-slate-300">Clipes</span>
+                                </div>
+                                <div class="h-16 rounded-2xl bg-white/10 flex flex-col justify-center items-start p-4">
+                                    <span class="text-sm font-bold">183s</span>
+                                    <span class="text-xs text-slate-300">Tempo total</span>
+                                </div>
+                                <div class="h-16 rounded-2xl bg-white/10 flex flex-col justify-center items-start p-4">
+                                    <span class="text-sm font-bold">99%</span>
+                                    <span class="text-xs text-slate-300">Precisão</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-20 -right-12 w-72 h-72 rounded-full bg-indigo-500/30 blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Bento Grid -->
+        <section id="features" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold tracking-tight">Recursos que fazem a diferença</h2>
+                    <p class="mt-4 text-base text-slate-300 max-w-2xl mx-auto">Cada componente é pensado para oferecer clareza, velocidade e controle total sobre o processo de edição.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="bento-item col-span-6 lg:col-span-4 bg-white/10 p-10 rounded-3xl shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold tracking-tight">Upload Instantâneo</h3>
+                                <p class="mt-3 text-sm text-slate-200">Envie qualquer vídeo e deixe a automação cuidar dos detalhes.</p>
+                            </div>
+                            <i data-lucide="cloud-upload" class="w-12 h-12 text-indigo-300"></i>
+                        </div>
+                    </div>
+
+                    <div class="bento-item col-span-6 lg:col-span-5 bg-white/10 p-10 rounded-3xl shadow-sm">
+                        <div class="flex items-start gap-6">
+                            <i data-lucide="cpu" class="w-12 h-12 text-indigo-300 mt-2"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold tracking-tight">Transcrição Automática</h3>
+                                <p class="mt-3 text-sm text-slate-200">Gere legendas precisas em segundos com suporte a múltiplos idiomas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-item col-span-6 lg:col-span-7 bg-white/10 p-10 rounded-3xl shadow-sm">
+                        <div class="flex items-start gap-6">
+                            <i data-lucide="scissors" class="w-12 h-12 text-indigo-300 mt-2"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold tracking-tight">Cortes Inteligentes</h3>
+                                <p class="mt-3 text-sm text-slate-200">Identifique os melhores momentos com base na transcrição e deixe a IA sugerir cortes perfeitos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-item col-span-6 lg:col-span-5 bg-white/10 p-10 rounded-3xl shadow-sm">
+                        <div class="flex items-start gap-6">
+                            <i data-lucide="download" class="w-12 h-12 text-indigo-300 mt-2"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold tracking-tight">Exportação em um clique</h3>
+                                <p class="mt-3 text-sm text-slate-200">Baixe em vários formatos e resoluções com presets otimizados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Section -->
+        <section id="demo" class="py-24 px-4 sm:px-6 lg:px-8 bg-slate-950">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6">
+                    <h2 class="text-4xl font-bold tracking-tight text-white">Teste rápido</h2>
+                    <p class="mt-4 text-slate-300 max-w-2xl">Cole sua chave da API do Gemini e veja como o fluxo funciona: upload, transcrição e clipe pronto.</p>
+
+                    <div class="mt-10 bg-white/10 border border-white/10 rounded-3xl p-8 shadow-sm">
+                        <label class="text-sm font-medium text-slate-200">Chave da API</label>
+                        <input id="api_key" type="text" placeholder="Cole sua chave da API do Gemini" class="mt-3 w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-3 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" />
+
+                        <button id="uploadWidget" class="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-900/40 hover:shadow-xl hover:scale-[1.02] transition duration-300 focus-ring">
+                            <i data-lucide="upload" class="w-5 h-5"></i>
+                            Upload de vídeo
+                        </button>
+
+                        <p id="status" class="mt-5 text-sm text-slate-200/70">Insira a chave acima e confira o demo.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="rounded-3xl overflow-hidden shadow-[0_30px_60px_rgba(0,0,0,0.4)] bg-black">
+                        <video id="videoPlayer" controls class="w-full h-auto bg-black"></video>
+                        <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-32 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl font-bold tracking-tight">Sobre o ClipMaker</h2>
+                <p class="mt-4 text-lg text-slate-300 max-w-3xl mx-auto">Uma plataforma projetada para criadores e equipes que querem acelerar a produção de conteúdo com precisão e charme visual.</p>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <article class="bg-white/10 p-10 rounded-3xl shadow-sm hover:shadow-xl transition">
+                        <i data-lucide="layers" class="w-10 h-10 text-indigo-300 mb-4"></i>
+                        <h3 class="text-2xl font-bold tracking-tight">Design em camadas</h3>
+                        <p class="mt-3 text-slate-200">Separação clara entre layout, cores e interações para manter o produto consistente.</p>
+                    </article>
+
+                    <article class="bg-white/10 p-10 rounded-3xl shadow-sm hover:shadow-xl transition">
+                        <i data-lucide="pen-tool" class="w-10 h-10 text-indigo-300 mb-4"></i>
+                        <h3 class="text-2xl font-bold tracking-tight">Tipografia forte</h3>
+                        <p class="mt-3 text-slate-200">Hierarquia rigorosa com rastreio apertado nos títulos e corpo suave para leitura.</p>
+                    </article>
+
+                    <article class="bg-white/10 p-10 rounded-3xl shadow-sm hover:shadow-xl transition">
+                        <i data-lucide="zap" class="w-10 h-10 text-indigo-300 mb-4"></i>
+                        <h3 class="text-2xl font-bold tracking-tight">Micro-interações</h3>
+                        <p class="mt-3 text-slate-200">Animações sutis que trazem vida e reforçam a sensação de resposta instantânea.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8 bg-slate-950 text-slate-300">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <i data-lucide="star" class="w-7 h-7 text-indigo-400"></i>
+                <span class="text-sm">ClipMaker © <span id="year"></span></span>
+            </div>
+            <div class="flex gap-4 text-sm">
+                <a href="#" class="hover:text-white transition">Privacidade</a>
+                <a href="#" class="hover:text-white transition">Termos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

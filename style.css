@@ -1,0 +1,36 @@
+:root {
+    --brand: 12 52 114;
+    --soft-shadow: 0 12px 30px rgba(14, 34, 74, 0.08);
+    --soft-shadow-hover: 0 22px 45px rgba(14, 34, 74, 0.14);
+}
+
+.glassmorphism {
+    backdrop-filter: blur(16px);
+    background: rgba(12, 36, 86, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bento-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.bento-item:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--soft-shadow-hover);
+    background-color: rgba(255, 255, 255, 0.92);
+}
+
+.focus-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(var(--brand), 0.35);
+}
+
+/* Smooth scroll for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Support for height-based hero to avoid shifts */
+body {
+    min-height: 100vh;
+}
